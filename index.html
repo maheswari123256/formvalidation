@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+</head>
+<body>
+    <h2>Registration Form</h2>
+    <form onsubmit="return validationForm()">
+               <!-- Name -->
+      <label>Name:</label>
+  <input id="name" type="text">
+  <span id="error" style="color:red;"></span>
+        <!-- Email -->
+        <label>Email:</label><br>
+        <input id="Email"type="email" name="email" ><br><br>
+        <span id="Emailerror" style="color: red;"></span>
+        <label >Genter:</label><br>
+        <input type="radio" name="genter" value="Male">Male
+        <input type="radio" name="genter" value="Female">Female
+        <input type="radio" name="genter" value="other">other
+        <label>Skill</label>
+        <input type="checkbox" name="Skill" value="Html">Html
+        <input type="checkbox" name="Skill" value="Css">css
+        <input type="checkbox" name="Skill" value="Js">Javascript
+        <label>Countrie</label>
+        <select name="Countrie">
+            <option value="">---select---</option>
+            <option value="India">India</option>
+               <option value="USA">USA</option>
+        </select>
+         <label>Message:</label><br>
+        <textarea name="message" rows="4" cols="30"></textarea><br><br>
+
+        <!-- Submit -->
+        <button type="submit">Submit</button>
+
+
+    </form>
+   <script>
+   
+function validationForm(){
+
+    // Name validation
+    let name = document.getElementById("name").value;
+    if(name === ""){
+        document.getElementById("error").innerHTML = "Name is required";
+        return false;
+    } else {
+        document.getElementById("error").innerHTML = "";
+    }
+
+    console.log(name);
+
+    // Email Validation
+    let email = document.getElementById("Email").value.trim();
+  
+    if (email === "") {
+        document.getElementById("Emailerror").innerHTML = "Email is required";
+        return false;
+    } else {
+        document.getElementById("Emailerror").innerHTML = "";
+    }
+}
+
+
+
+   </script>
+
+</body>
+</html>
